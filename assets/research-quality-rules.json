@@ -1,0 +1,34 @@
+{
+  "_说明": "调研质量基线。正本是 compile-enterprise-knowledge/assets/research-rules.json 里的通用键（以后拆成 research-quality-rules.json）；本文件是副本，check_rules.py 会比对，不一致以 compile 为准。只改 compile 那份，再同步过来。",
+  "version": "2026-12-24.1",
+  "synced_from": "compile-enterprise-knowledge/assets/research-rules.json",
+  "common": {
+    "source_types": {
+      "standard": "标准组织（ISO、API、ASME、EN、GB 等）的标准页或公开摘要",
+      "association": "行业协会、学会",
+      "government": "政府、监管机构",
+      "academic": "学术论文、高校、研究机构",
+      "media": "专业技术媒体、工程手册",
+      "reference": "百科类参考资料（只作辅助，不能单独支撑数字）"
+    },
+    "number_sources": 2,
+    "excerpt": {"min_chars": 80, "suggest_chars": "150–800"},
+    "sources_per_page": 2,
+    "excluded_publishers": ["manufacturer", "brand", "distributor", "marketplace", "forum", "ai"],
+    "review_days": 180
+  },
+  "stages": {
+    "scope": {"_说明": "定范围来源：同行官网可以读，只进 02_调研底稿，不能当正式知识的来源。", "allow_publishers": ["manufacturer", "brand", "distributor"]},
+    "fact": {"_说明": "事实来源：进 03_正式知识，严格执行 excluded_publishers、摘录长度和双来源。"}
+  },
+  "gate": {
+    "required_fields": ["title", "aliases", "industry_kb", "topic", "page_type", "markets", "status", "sources"],
+    "page_types": ["core", "brief", "overview", "standard", "glossary"],
+    "core_min_bytes": 2048,
+    "core_max_bytes": 4096,
+    "brief_min_chars": 300,
+    "overlap_words": 12,
+    "overlap_cjk": 20,
+    "marketing_terms": ["our factory", "our company", "we offer", "we provide", "we are a", "contact us", "get a quote", "free sample", "MOQ", "years of experience", "leading manufacturer", "我们的工厂", "我司", "本公司", "免费打样", "欢迎咨询", "厂家直销"]
+  }
+}
